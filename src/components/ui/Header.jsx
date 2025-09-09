@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Icon from '../AppIcon';
 import Button from './Button';
+import { SignInButton, SignedIn, SignedOut, UserButton } from '@clerk/clerk-react';
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -28,11 +29,11 @@ const Header = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border geological-shadow">
       <div className="w-full">
-        <div className="flex items-center justify-between h-16 px-4 lg:px-6">
-          {/* Logo */}
+        <div className="w-full flex items-center h-16 px-4 lg:px-6">
+          {/* Logo left */}
           <Link 
             to="/homepage-ai-mining-safety-platform" 
-            className="flex items-center space-x-3 industrial-transition hover:opacity-80"
+            className="flex items-center space-x-3 industrial-transition hover:opacity-80 mr-6"
             onClick={closeMobileMenu}
           >
             <div className="relative">
@@ -49,34 +50,45 @@ const Header = () => {
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-1">
-            {primaryNavItems?.map((item) => (
-              <Link
-                key={item?.path}
-                to={item?.path}
-                className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium industrial-transition ${
-                  isActivePath(item?.path)
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-text-secondary hover:text-primary hover:bg-muted'
-                }`}
-              >
-                <Icon name={item?.icon} size={16} />
-                <span>{item?.name}</span>
-              </Link>
-            ))}
-          </nav>
+          {/* Centered Navigation */}
+          <div className="flex-1 flex justify-center">
+            <nav className="hidden lg:flex items-center space-x-1">
+              {primaryNavItems?.map((item) => (
+                <Link
+                  key={item?.path}
+                  to={item?.path}
+                  className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium industrial-transition ${
+                    isActivePath(item?.path)
+                      ? 'bg-primary text-primary-foreground'
+                      : 'text-text-secondary hover:text-primary hover:bg-muted'
+                  }`}
+                >
+                  <Icon name={item?.icon} size={16} />
+                  <span>{item?.name}</span>
+                </Link>
+              ))}
+            </nav>
+          </div>
 
-          {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center space-x-3">
+          {/* Contact button and Auth rightmost */}
+          <div className="hidden lg:flex items-center space-x-3 ml-6">
+            {/* Desktop CTA: Only Contact, no Request Demo */}
             <Button variant="outline" size="sm">
               <Icon name="Phone" size={16} className="mr-2" />
               Contact
             </Button>
-            <Button variant="default" size="sm" className="bg-secondary hover:bg-secondary/90">
-              <Icon name="Play" size={16} className="mr-2" />
-              Request Demo
-            </Button>
+
+            {/* Auth Buttons rightmost */}
+            <div className="flex items-center">
+              <SignedOut>
+                <SignInButton mode="modal">
+                  <Button variant="default" size="sm">Sign In</Button>
+                </SignInButton>
+              </SignedOut>
+              <SignedIn>
+                <UserButton afterSignOutUrl="/" />
+              </SignedIn>
+            </div>
           </div>
 
           {/* Mobile Menu Button */}

@@ -26,8 +26,8 @@ const ImpactMetrics = () => {
     {
       id: 'savings',
       value: 4.2,
-      prefix: '$',
-      suffix: 'M',
+      prefix: '₹', // INR
+      suffix: 'Cr', // Changed from 'M' to 'Cr'
       label: 'Average Cost Savings',
       description: 'Annual savings per mining operation through prevention',
       icon: 'DollarSign',
@@ -166,7 +166,10 @@ const ImpactMetrics = () => {
       default:
         value = 0;
     }
-    
+    // Add INR formatting for savings
+    if (metric?.id === 'savings') {
+      return `₹${value}Cr`;
+    }
     return `${metric?.prefix || ''}${value}${metric?.suffix || ''}`;
   };
 

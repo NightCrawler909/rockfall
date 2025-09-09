@@ -5,8 +5,6 @@ import TechnologyOverview from './components/TechnologyOverview';
 import IntegrationShowcase from './components/IntegrationShowcase';
 import PerformanceBenchmarks from './components/PerformanceBenchmarks';
 import CaseStudyPreviews from './components/CaseStudyPreviews';
-import TechnicalDocumentation from './components/TechnicalDocumentation';
-import DeveloperResources from './components/DeveloperResources';
 
 const SolutionDeepDive = () => {
   return (
@@ -19,8 +17,6 @@ const SolutionDeepDive = () => {
         <IntegrationShowcase />
         <PerformanceBenchmarks />
         <CaseStudyPreviews />
-        <TechnicalDocumentation />
-        <DeveloperResources />
       </main>
     </div>
   );

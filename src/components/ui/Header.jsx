@@ -5,7 +5,6 @@ import Button from './Button';
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
   const location = useLocation();
 
   const primaryNavItems = [
@@ -13,27 +12,17 @@ const Header = () => {
     { name: 'Solutions', path: '/solution-deep-dive-ai-technology-showcase', icon: 'Zap' },
     { name: 'Demo', path: '/interactive-dashboard-demo', icon: 'Monitor' },
     { name: 'ROI Calculator', path: '/impact-roi-calculator', icon: 'Calculator' },
-  ];
-
-  const secondaryNavItems = [
     { name: 'Technology', path: '/technology-architecture-technical-foundation', icon: 'Cpu' },
-    { name: 'Innovation', path: '/smart-india-hackathon-journey-innovation-showcase', icon: 'Award' },
   ];
 
   const isActivePath = (path) => location?.pathname === path;
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
-    setIsMoreMenuOpen(false);
-  };
-
-  const toggleMoreMenu = () => {
-    setIsMoreMenuOpen(!isMoreMenuOpen);
   };
 
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
-    setIsMoreMenuOpen(false);
   };
 
   return (
@@ -76,46 +65,6 @@ const Header = () => {
                 <span>{item?.name}</span>
               </Link>
             ))}
-            
-            {/* More Menu */}
-            <div className="relative">
-              <button
-                onClick={toggleMoreMenu}
-                className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium industrial-transition ${
-                  secondaryNavItems?.some(item => isActivePath(item?.path))
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-text-secondary hover:text-primary hover:bg-muted'
-                }`}
-              >
-                <Icon name="MoreHorizontal" size={16} />
-                <span>More</span>
-                <Icon 
-                  name="ChevronDown" 
-                  size={14} 
-                  className={`industrial-transition ${isMoreMenuOpen ? 'rotate-180' : ''}`} 
-                />
-              </button>
-              
-              {isMoreMenuOpen && (
-                <div className="absolute top-full right-0 mt-2 w-56 bg-popover border border-border rounded-lg geological-shadow-lg py-2 z-50">
-                  {secondaryNavItems?.map((item) => (
-                    <Link
-                      key={item?.path}
-                      to={item?.path}
-                      onClick={() => setIsMoreMenuOpen(false)}
-                      className={`flex items-center space-x-3 px-4 py-3 text-sm font-medium industrial-transition ${
-                        isActivePath(item?.path)
-                          ? 'bg-accent text-accent-foreground'
-                          : 'text-popover-foreground hover:bg-muted'
-                      }`}
-                    >
-                      <Icon name={item?.icon} size={16} />
-                      <span>{item?.name}</span>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
           </nav>
 
           {/* Desktop CTA */}
@@ -159,24 +108,6 @@ const Header = () => {
                 </Link>
               ))}
               
-              <div className="border-t border-border pt-2 mt-2">
-                {secondaryNavItems?.map((item) => (
-                  <Link
-                    key={item?.path}
-                    to={item?.path}
-                    onClick={closeMobileMenu}
-                    className={`flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium industrial-transition ${
-                      isActivePath(item?.path)
-                        ? 'bg-accent text-accent-foreground'
-                        : 'text-text-secondary hover:text-primary hover:bg-muted'
-                    }`}
-                  >
-                    <Icon name={item?.icon} size={18} />
-                    <span>{item?.name}</span>
-                  </Link>
-                ))}
-              </div>
-              
               <div className="border-t border-border pt-4 mt-4 space-y-2">
                 <Button variant="outline" fullWidth>
                   <Icon name="Phone" size={16} className="mr-2" />
@@ -196,13 +127,6 @@ const Header = () => {
         <div 
           className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40 lg:hidden"
           onClick={closeMobileMenu}
-        />
-      )}
-      {/* Overlay for more menu */}
-      {isMoreMenuOpen && (
-        <div 
-          className="fixed inset-0 z-40 hidden lg:block"
-          onClick={() => setIsMoreMenuOpen(false)}
         />
       )}
     </header>

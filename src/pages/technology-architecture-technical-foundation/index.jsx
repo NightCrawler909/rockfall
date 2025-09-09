@@ -5,7 +5,6 @@ import Icon from '../../components/AppIcon';
 import Button from '../../components/ui/Button';
 import ArchitectureDiagram from './components/ArchitectureDiagram';
 import MLModelSpecs from './components/MLModelSpecs';
-import InfrastructureRequirements from './components/InfrastructureRequirements';
 import IntegrationCapabilities from './components/IntegrationCapabilities';
 import SecurityCompliance from './components/SecurityCompliance';
 import DevelopmentRoadmap from './components/DevelopmentRoadmap';
@@ -16,10 +15,10 @@ const TechnologyArchitecturePage = () => {
   const navigationSections = [
     { id: 'architecture', name: 'System Architecture', icon: 'Layers' },
     { id: 'ml-models', name: 'ML Models', icon: 'Brain' },
-    { id: 'infrastructure', name: 'Infrastructure', icon: 'Server' },
-    { id: 'integration', name: 'Integration', icon: 'Link' },
-    { id: 'security', name: 'Security', icon: 'Shield' },
-    { id: 'roadmap', name: 'Roadmap', icon: 'Map' }
+    // { id: 'infrastructure', name: 'Infrastructure', icon: 'Server' },
+    // { id: 'integration', name: 'Integration', icon: 'Link' },
+    // { id: 'security', name: 'Security', icon: 'Shield' },
+    // { id: 'roadmap', name: 'Roadmap', icon: 'Map' }
   ];
 
   const technicalStats = [
@@ -150,25 +149,20 @@ const TechnologyArchitecturePage = () => {
             <MLModelSpecs />
           </section>
 
-          {/* Infrastructure Requirements */}
-          <section id="infrastructure">
-            <InfrastructureRequirements />
-          </section>
-
           {/* Integration Capabilities */}
-          <section id="integration">
+          {/* <section id="integration">
             <IntegrationCapabilities />
-          </section>
+          </section> */}
 
           {/* Security & Compliance */}
-          <section id="security">
+          {/* <section id="security">
             <SecurityCompliance />
-          </section>
+          </section> */}
 
           {/* Development Roadmap */}
-          <section id="roadmap">
+          {/* <section id="roadmap">
             <DevelopmentRoadmap />
-          </section>
+          </section> */}
         </div>
 
         {/* Technical Support Section */}

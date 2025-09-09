@@ -263,7 +263,7 @@ const IntegrationCapabilities = () => {
               ))}
             </div>
             
-            <div className="mt-6 p-4 bg-accent/5 rounded-lg border border-accent/20">
+            {/* <div className="mt-6 p-4 bg-accent/5 rounded-lg border border-accent/20">
               <div className="flex items-start space-x-3">
                 <Icon name="Info" size={16} className="text-accent mt-0.5" />
                 <div>
@@ -279,7 +279,7 @@ const IntegrationCapabilities = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
